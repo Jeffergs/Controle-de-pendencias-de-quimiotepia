@@ -294,11 +294,11 @@ Para facilitar a visualização de todas as colunas, a interface foi dividida em
 
 **Colunas A–I — Identificação e acompanhamento inicial**
 
-![Aba Pacientes — colunas A a I](screenshots/Pacientes-01.png)
+![Aba Pacientes — colunas A a I](screenshots/Pacientes.01.png)
 
 **Colunas J–N — Comunicação, conclusão e observações**
 
-![Aba Pacientes — colunas J a N](screenshots/Pacientes-02.png)
+![Aba Pacientes — colunas J a N](screenshots/Pacientes.02.png)
 
 ### 8.2. Histórico de registros
 
@@ -308,11 +308,11 @@ Assim como na aba `Pacientes`, as capturas foram divididas em duas partes para p
 
 **Colunas A–I — Identificação e acompanhamento dos registros**
 
-![Aba Histórico — colunas A a I](screenshots/Historico-01.png)
+![Aba Histórico — colunas A a I](screenshots/Histórico.01.png)
 
 **Colunas J–N — Comunicação, conclusão e observações**
 
-![Aba Histórico — colunas J a N](screenshots/Historico-02.png)
+![Aba Histórico — colunas J a N](screenshots/Histórico.02.png)
 
 As capturas também permitem observar recursos utilizados na rotina de acompanhamento, como listas suspensas, formatação condicional e campos destinados ao registro dos horários e do tempo de espera.
 
