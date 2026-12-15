@@ -41,7 +41,7 @@ A planilha de Protocolos de Movimentação é utilizada para acompanhar o percur
 
 O Protocolo do Dia Seguinte é utilizado como fonte complementar de consulta. Sua utilização depende da classificação do paciente:
 
-- **Pacientes D1:** primeiro é realizada a consulta aos Protocolos de Movimentação. Caso a prescrição não seja localizada, consulta-se o Protocolo do Dia Seguinte.
+- **Pacientes D1:** primeiro é realizada a consulta aos Protocolos de movimentação. Caso a prescrição não seja localizada, consulta-se o Protocolo do dia seguinte.
 - **Pacientes que não são D1:** a consulta é realizada diretamente no Protocolo do Dia Seguinte.
 
 Esse protocolo apresenta informações como RGHC, horário agendado, dia do ciclo, confirmação e situação da prescrição.
@@ -54,7 +54,7 @@ Entre os status utilizados estão:
 
 #### Verificação de prescrições com status DAR BAIXA
 
-Para pacientes que não são D1, quando a prescrição apresenta o status `DAR BAIXA` no Protocolo do Dia Seguinte, consulta-se inicialmente a agenda geral do paciente para identificar a última data em que ele realizou quimioterapia. Em seguida, consulta-se o Protocolo de Movimentação para verificar se a prescrição foi registrada como retorno ou ciclo finalizado.
+Para pacientes que não são D1, quando a prescrição apresenta o status `DAR BAIXA` no Protocolo do Dia Seguinte, consulta-se inicialmente a agenda geral do paciente para identificar a última data em que ele realizou quimioterapia. Em seguida, consulta-se o Protocolo de movimentação para verificar se a prescrição foi registrada como retorno ou ciclo finalizado.
 
 - **Retorno:** a prescrição pode estar em diferentes locais relacionados ao atendimento anterior, como no box em que o paciente realizou a quimioterapia, com a enfermagem para alguma checagem ou na sala da supervisão, entre outros locais.
 - **Ciclo finalizado:** a prescrição pode ter sido encaminhada por engano ao setor de arquivamento, embora ainda seja necessária para dar continuidade ao ciclo de quimioterapia atual. Nessa situação, é necessário solicitar sua recuperação ao setor de arquivamento.
@@ -144,7 +144,7 @@ O arquivamento é realizado manualmente, seguindo a rotina diária:
 
 O funcionamento da ferramenta pode ser representado pelas seguintes etapas:
 
-1. Identificação de uma pendência relacionada à prescrição.
+1. Identificação de uma prescrição pendente.
 2. Consulta às planilhas auxiliares para verificar a localização da prescrição, conforme a classificação do paciente.
 3. Registro das informações na aba `Pacientes`.
 4. Preenchimento automático da data e do horário de ingresso, quando informado o RGHC.
@@ -202,7 +202,7 @@ Para padronizar o preenchimento e reduzir divergências nos registros, a aba `Pa
 |---|---|---|
 | E | Horário QT | Horários predefinidos em intervalos de 30 minutos, até 18h. |
 | F | Qtde PMs | Quantidades de 1 a 5 prescrições médicas. |
-| G | Consulta/coleta/encaixe? | Passou em consulta, Fez coleta, Não, Coleta e consulta, Encaixe, Fez RDT, mudança de data e `1° Consulta. Depois qt`. |
+| G | Consulta/coleta/encaixe? | Passou em consulta, Fez coleta, Não, Coleta e consulta, Encaixe e `1° Consulta. Depois qt`. |
 | H | Andar | Localizações e situações operacionais, como `1° Andar`, `3° Andar`, `4° Andar`, `5° Andar`, `11° - Enf`, `11° - Farm`, `11° - Recep`, `Suspenso`, `Não é D1`, `Montando`, `Gaveta`, `Osasco`, `Não esperou`, `Remarcou`, `Ret infusor` e `B.O.`. |
 | I | Ciente | Lista de profissionais responsáveis pelo recebimento da comunicação. |
 | N | Passada por | Lista de profissionais responsáveis por encaminhar a pendência. |
@@ -325,7 +325,7 @@ As capturas também permitem observar recursos utilizados na rotina de acompanha
 A organização dos arquivos do projeto pode seguir a seguinte estrutura:
 
 ```text
-hospital-prescription-tracking/
+Sistema-de-acompanhamento-de-pendencias-de-prescricoes-de-quimioterapia/
 │
 ├── README.md
 │
@@ -343,15 +343,13 @@ hospital-prescription-tracking/
 
 Este repositório destina-se à apresentação técnica e à demonstração das funcionalidades do projeto.
 
-As capturas de tela utilizadas na documentação devem conter exclusivamente dados fictícios, incluindo identificadores, nomes, profissionais, datas, horários e observações.
+As capturas de tela utilizadas na documentação contem exclusivamente dados fictícios, incluindo identificadores, nomes, profissionais, datas, horários e observações.
 
-Nenhum dado real de pacientes deve ser utilizado na demonstração pública.
-
-A publicação também está condicionada à verificação das autorizações institucionais necessárias para divulgação da solução e de seus elementos.
+Nenhum dado real de pacientes é utilizado na demonstração pública.
 
 ## 11. Considerações finais
 
-O desenvolvimento do **Hospital Prescription Tracking System** representa uma iniciativa de identificação de problemas operacionais e aplicação de tecnologia para melhorar processos de trabalho.
+O desenvolvimento do **Sistema-de-acompanhamento-de-pendencias-de-prescricoes-de-quimioterapia** representa uma iniciativa de identificação de problemas operacionais e aplicação de tecnologia para melhorar processos de trabalho.
 
 A experiência envolveu o levantamento de necessidades, a organização de informações, a definição de regras de negócio e a implementação de automações utilizando ferramentas do ecossistema Google.
 
