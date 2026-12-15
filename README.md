@@ -294,11 +294,11 @@ Para facilitar a visualização de todas as colunas, a interface foi dividida em
 
 **Colunas A–I — Identificação e acompanhamento inicial**
 
-![Aba Pacientes — colunas A a I](screenshots/pacientes-01.webp)
+![Aba Pacientes — colunas A a I](screenshots/pacientes-01.png)
 
 **Colunas J–N — Comunicação, conclusão e observações**
 
-![Aba Pacientes — colunas J a N](screenshots/pacientes-02.webp)
+![Aba Pacientes — colunas J a N](screenshots/pacientes-02.png)
 
 ### 8.2. Histórico de registros
 
@@ -308,11 +308,11 @@ Assim como na aba `Pacientes`, as capturas foram divididas em duas partes para p
 
 **Colunas A–I — Identificação e acompanhamento dos registros**
 
-![Aba Histórico — colunas A a I](screenshots/historico-01.webp)
+![Aba Histórico — colunas A a I](screenshots/historico-01.png)
 
 **Colunas J–N — Comunicação, conclusão e observações**
 
-![Aba Histórico — colunas J a N](screenshots/historico-02.webp)
+![Aba Histórico — colunas J a N](screenshots/historico-02.png)
 
 As capturas também permitem observar recursos utilizados na rotina de acompanhamento, como listas suspensas, formatação condicional e campos destinados ao registro dos horários e do tempo de espera.
 
@@ -326,13 +326,13 @@ hospital-prescription-tracking/
 ├── README.md
 │
 ├── scripts/
-│   └── automacao.gs
+│   └── pacientes_qt.gs
 │
 └── screenshots/
-    ├── pacientes-01.webp
-    ├── pacientes-02.webp
-    ├── historico-01.webp
-    └── historico-02.webp
+    ├── pacientes-01.png
+    ├── pacientes-02.png
+    ├── historico-01.png
+    └── historico-02.png
 ```
 
 ## 10. Privacidade e demonstração
