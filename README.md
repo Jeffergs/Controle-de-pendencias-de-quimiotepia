@@ -16,7 +16,7 @@ Além do acompanhamento diário, a ferramenta mantém um histórico de registros
 
 O acompanhamento das prescrições envolve diferentes etapas, profissionais e setores hospitalares. Durante esse processo, é necessário consultar informações distribuídas em diferentes controles e acompanhar continuamente a localização e a situação das prescrições.
 
-A ausência de uma visão centralizada dessas informações pode dificultar:
+A ausência de uma visão centralizada dessas informações dificulta:
 
 - Identificar a localização atual de uma prescrição.
 - Acompanhar o andamento das pendências.
@@ -29,7 +29,7 @@ Diante desse cenário, surgiu a necessidade de desenvolver uma ferramenta que ce
 
 ## 3. Arquitetura da solução
 
-A solução é composta por uma ferramenta principal desenvolvida no Google Sheets e duas planilhas auxiliares, utilizadas como fontes de consulta para apoiar a localização e o acompanhamento das prescrições de quimioterapia.
+A solução é composta por uma ferramenta principal desenvolvida no Google Sheets e duas planilhas que já existiam anteriormente, mas que são utilizadas como fontes de consulta para apoiar a localização e o acompanhamento das prescrições de quimioterapia.
 
 ### 3.1. Planilhas auxiliares
 
@@ -49,21 +49,19 @@ Esse protocolo apresenta informações como RGHC, horário agendado, dia do cicl
 Entre os status utilizados estão:
 
 - `ENF 5º`, `ENF 4º` e `ENF 3º`: indicam o setor em que a prescrição está registrada.
-- `GAVETA DO DIA`: indica que a prescrição está na gaveta da recepção, mas foi arquivada na letra errada.
+- `GAVETA DO DIA`: indica que a prescrição está na gaveta da recepção, mas foi arquivada na letra incorreta ou, embora esteja na letra correta, não foi localizada pela equipe da recepção.
 - `DAR BAIXA`: indica uma situação que exige uma verificação adicional para pacientes que não são D1.
 
 #### Verificação de prescrições com status DAR BAIXA
 
-Para pacientes que não são D1, quando a prescrição apresenta o status `DAR BAIXA` no Protocolo do Dia Seguinte, é realizada uma consulta adicional aos Protocolos de Movimentação para verificar o último dia em que o paciente realizou quimioterapia.
-
-Essa verificação permite identificar se a prescrição foi registrada como retorno ou ciclo finalizado.
+Para pacientes que não são D1, quando a prescrição apresenta o status `DAR BAIXA` no Protocolo do Dia Seguinte, consulta-se inicialmente a agenda geral do paciente para identificar a última data em que ele realizou quimioterapia. Em seguida, consulta-se o Protocolo de Movimentação para verificar se a prescrição foi registrada como retorno ou ciclo finalizado.
 
 - **Retorno:** a prescrição pode estar em diferentes locais relacionados ao atendimento anterior, como no box em que o paciente realizou a quimioterapia, com a enfermagem para alguma checagem ou na sala da supervisão, entre outros locais.
 - **Ciclo finalizado:** a prescrição pode ter sido encaminhada por engano ao setor de arquivamento, embora ainda seja necessária para dar continuidade ao ciclo de quimioterapia atual. Nessa situação, é necessário solicitar sua recuperação ao setor de arquivamento.
 
 ### 3.2. Ferramenta principal
 
-Após as consultas às planilhas auxiliares, a localização e a situação das prescrições são registradas manualmente na ferramenta principal, denominada **Hospital Prescription Tracking System**.
+Após as consultas às planilhas auxiliares, a localização e a situação das prescrições são registradas manualmente na ferramenta principal, denominada **Sistema de acompanhamento de pendências de prescrições de quimioterapia**.
 
 A ferramenta possui duas abas:
 
@@ -87,10 +85,16 @@ flowchart TD
 
     E --> F{"Status DAR BAIXA?"}
     F -->|Não| H
-    F -->|Sim| G["Consultar Protocolos de Movimentação e verificar último dia de quimioterapia"]
-    G --> H
+    F -->|Sim| G["Consultar agenda geral do paciente"]
+    G --> G1["Identificar a última data de realização da quimioterapia"]
+    G1 --> G2["Consultar Protocolos de Movimentação"]
+    G2 --> G3{"Como a prescrição foi registrada?"}
+    G3 -->|Retorno| G4["Verificar possíveis locais da prescrição relacionados ao atendimento anterior"]
+    G3 -->|Ciclo finalizado| G5["Solicitar a recuperação da prescrição ao setor de arquivamento"]
+    G4 --> H
+    G5 --> H
 
-    H --> I["Hospital Prescription Tracking System"]
+    H --> I["Sistema de Acompanhamento de Pendências de Prescrições de Quimioterapia"]
     I --> J["Pacientes"]
     J --> K["Arquivamento manual"]
     K --> L["Histórico"]
@@ -116,12 +120,12 @@ Cada linha representa um registro de acompanhamento, contendo 14 colunas:
 | F | Qtde PMs | Quantidade de prescrições médicas de quimioterapia. |
 | G | Consulta/coleta/encaixe? | Identifica o tipo de atendimento ou procedimento relacionado. |
 | H | Andar | Localização ou situação atual da prescrição. |
-| I | Ciente | Profissional de enfermagem para quem a pendência foi encaminhada. |
-| J | Ciente (horário) | Horário em que a pendência foi comunicada ao profissional. |
+| I | Ciente | Profissional de enfermagem para quem a pendência foi passada. |
+| J | Ciente (horário) | Horário em que a pendência foi comunicada ao profissional da enfermagem. |
 | K | Conclusão | Horário de conclusão da pendência. |
 | L | Espera | Tempo de espera calculado a partir do ingresso. |
 | M | Observação | Campo livre para informações complementares. |
-| N | Passada por | Profissional responsável por encaminhar a pendência. |
+| N | Passada por | Profissional da recepção responsável por passar a pendência a baia. |
 
 ### 4.2. Aba Histórico
 
