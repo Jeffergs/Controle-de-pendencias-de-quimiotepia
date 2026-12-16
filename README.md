@@ -1,8 +1,38 @@
+ <div align="center">
+
 # Sistema de acompanhamento de pendências de prescrições de quimioterapia
 
-Sistema de acompanhamento e monitoramento de pendências de prescrições médicas de quimioterapia, desenvolvido utilizando Google Sheets e Google Apps Script.
+![Google Sheets](https://img.shields.io/badge/Google_Sheets-Planilhas-34A853?style=for-the-badge&logo=googlesheets&logoColor=white)
+![Google Apps Script](https://img.shields.io/badge/Google_Apps_Script-Automation-4285F4?style=for-the-badge&logo=googleappsscript&logoColor=white)
+![Mermaid](https://img.shields.io/badge/Mermaid-Diagrams-FF3670?style=for-the-badge)
 
-## 1. Sobre o projeto
+<p>Sistema de acompanhamento e monitoramento de pendências de prescrições médicas de quimioterapia, desenvolvido utilizando Google Sheets e Google Apps Script.</p>
+
+</div>
+
+---
+
+<a id="índice"></a>
+
+# 📑 Índice
+
+1. [📝 Sobre o projeto](#sobre-o-projeto)
+2. [🚨 Problema identificado](#problema-identificado)
+3. [🏗️ Arquitetura da solução](#arquitetura-da-solução)
+4. [📋 Estrutura e funcionamento da ferramenta](#estrutura-e-funcionamento-da-ferramenta)
+5. [⚙️ Estrutura técnica e automações](#estrutura-técnica-e-automações)
+6. [💻 Tecnologias e recursos utilizados](#tecnologias-e-recursos-utilizados)
+7. [⚠️ Limitações conhecidas](#limitações-conhecidas)
+8. [📸 Demonstração da ferramenta](#demonstração-da-ferramenta)
+9. [📂 Estrutura do repositório](#estrutura-do-repositório)
+10. [🔐 Privacidade e demonstração](#privacidade-e-demonstração)
+11. [📝 Considerações finais](#considerações-finais)
+
+---
+
+<a id="sobre-o-projeto"></a>
+
+# 📝 Sobre o projeto
 
 O **Sistema de acompanhamento de pendências de prescrições de quimioterapia** é uma ferramenta desenvolvida para auxiliar no acompanhamento de pendências relacionadas às prescrições médicas de quimioterapia.
 
@@ -12,7 +42,13 @@ A solução utiliza o Google Sheets como interface de gerenciamento e armazename
 
 Além do acompanhamento diário, a ferramenta mantém um histórico de registros que permite consultar ocorrências anteriores, apoiar auditorias internas e fornecer informações para análises relacionadas às manifestações encaminhadas à ouvidoria.
 
-## 2. Problema identificado
+⬆️ [Voltar ao índice](#índice)
+
+---
+
+<a id="problema-identificado"></a>
+
+# 🚨 Problema identificado
 
 O acompanhamento das prescrições envolve diferentes etapas, profissionais e setores hospitalares. Durante esse processo, é necessário consultar informações distribuídas em diferentes controles e acompanhar continuamente a localização e a situação das prescrições.
 
@@ -27,24 +63,32 @@ A ausência de uma visão centralizada dessas informações dificulta:
 
 Diante desse cenário, surgiu a necessidade de desenvolver uma ferramenta que centralizasse as informações operacionais e facilitasse o acompanhamento das pendências.
 
-## 3. Arquitetura da solução
+⬆️ [Voltar ao índice](#índice)
+
+---
+
+<a id="arquitetura-da-solução"></a>
+
+# 🏗️ Arquitetura da solução
 
 A solução é composta por uma ferramenta principal desenvolvida no Google Sheets e duas planilhas que já existiam anteriormente, mas que são utilizadas como fontes de consulta para apoiar a localização e o acompanhamento das prescrições de quimioterapia.
 
-### 3.1. Planilhas auxiliares
+## 3.1. Planilhas auxiliares
 
-**Protocolos de Movimentação**
+**Protocolo de Movimentação**
 
-A planilha de Protocolos de Movimentação é utilizada para acompanhar o percurso das prescrições entre os setores do hospital e identificar sua localização atual. Também permite consultar movimentações anteriores dos pacientes quando necessário.
+A planilha de Protocolo de Movimentação é utilizada para acompanhar o percurso das prescrições entre os setores do hospital e identificar sua localização atual. Também permite consultar movimentações anteriores dos pacientes quando necessário.
+
+Esse protocolo apresenta informações como setor de origem, setor de destino, RGHC, data e horário do envio, enviado por, confirmação, data e horário do recebimento, recebido por etc.
 
 **Protocolo do Dia Seguinte**
 
 O Protocolo do Dia Seguinte é utilizado como fonte complementar de consulta. Sua utilização depende da classificação do paciente:
 
-- **Pacientes D1:** primeiro é realizada a consulta aos Protocolos de movimentação. Caso a prescrição não seja localizada, consulta-se o Protocolo do dia seguinte.
+- **Pacientes D1:** Caso a prescrição não seja localizada na consulta ao Protocolo de movimentação, consulta-se o Protocolo do dia seguinte.
 - **Pacientes que não são D1:** a consulta é realizada diretamente no Protocolo do Dia Seguinte.
 
-Esse protocolo apresenta informações como RGHC, horário agendado, dia do ciclo, confirmação e situação da prescrição.
+Esse protocolo apresenta informações como RGHC, horário agendado, dia do ciclo, confirmação, situação da prescrição (status) e observação.
 
 Entre os status utilizados estão:
 
@@ -52,14 +96,14 @@ Entre os status utilizados estão:
 - `GAVETA DO DIA`: indica que a prescrição está na gaveta da recepção, mas foi arquivada na letra incorreta ou, embora esteja na letra correta, não foi localizada pela equipe da recepção.
 - `DAR BAIXA`: indica uma situação que exige uma verificação adicional para pacientes que não são D1.
 
-#### Verificação de prescrições com status DAR BAIXA
+### Verificação de prescrições com status DAR BAIXA
 
-Para pacientes que não são D1, quando a prescrição apresenta o status `DAR BAIXA` no Protocolo do Dia Seguinte, consulta-se inicialmente a agenda geral do paciente para identificar a última data em que ele realizou quimioterapia. Em seguida, consulta-se o Protocolo de movimentação para verificar se a prescrição foi registrada como retorno ou ciclo finalizado.
+Para pacientes que não são D1, quando a prescrição apresenta o status `DAR BAIXA` no Protocolo do Dia Seguinte, consulta-se inicialmente a agenda geral do paciente para identificar a última data em que ele realizou quimioterapia. Em seguida, consulta-se o Protocolo de Movimentação para verificar se a prescrição foi registrada como retorno ou ciclo finalizado.
 
 - **Retorno:** a prescrição pode estar em diferentes locais relacionados ao atendimento anterior, como no box em que o paciente realizou a quimioterapia, com a enfermagem para alguma checagem ou na sala da supervisão, entre outros locais.
-- **Ciclo finalizado:** a prescrição pode ter sido encaminhada por engano ao setor de arquivamento, embora ainda seja necessária para dar continuidade ao ciclo de quimioterapia atual. Nessa situação, é necessário solicitar sua recuperação ao setor de arquivamento.
+- **Ciclo finalizado:** a prescrição foi encaminhada por engano ao setor de arquivamento, embora ainda seja necessária para dar continuidade ao ciclo de quimioterapia atual. Nessa situação, é necessário solicitar sua recuperação ao setor de arquivamento.
 
-### 3.2. Ferramenta principal
+## 3.2. Ferramenta principal
 
 Após as consultas às planilhas auxiliares, a localização e a situação das prescrições são registradas manualmente na ferramenta principal, denominada **Sistema de acompanhamento de pendências de prescrições de quimioterapia**.
 
@@ -68,7 +112,7 @@ A ferramenta possui duas abas:
 - **Pacientes:** utilizada para o acompanhamento operacional das pendências do dia, permitindo registrar informações sobre pacientes, horários, localização das prescrições, responsáveis pelo acompanhamento e conclusão das pendências.
 - **Histórico:** utilizada para armazenar os registros de dias anteriores, mantendo uma base histórica para consultas, auditorias internas e apoio às respostas de manifestações relacionadas a atrasos nas prescrições.
 
-### 3.3. Diagrama de arquitetura
+## 3.3. Diagrama de arquitetura
 
 O diagrama apresenta a relação entre as planilhas auxiliares, o processo de consulta e a ferramenta principal.
 
@@ -102,9 +146,15 @@ flowchart TD
 
 As consultas às planilhas auxiliares são realizadas manualmente. Não existe integração automatizada entre essas fontes e a ferramenta principal.
 
-## 4. Estrutura e funcionamento da ferramenta
+⬆️ [Voltar ao índice](#índice)
 
-### 4.1. Aba Pacientes
+---
+
+<a id="estrutura-e-funcionamento-da-ferramenta"></a>
+
+# 📋 Estrutura e funcionamento da ferramenta
+
+## 4.1. Aba Pacientes
 
 A aba `Pacientes` é utilizada para o acompanhamento das pendências do dia vigente.
 
@@ -114,20 +164,20 @@ Cada linha representa um registro de acompanhamento, contendo 14 colunas:
 |---|---|---|
 | A | Data | Data em que a pendência foi registrada. |
 | B | Ingresso | Horário de entrada do paciente na fila de pendências. |
-| C | Nome | Nome demonstrativo do paciente. |
+| C | Nome | Nome do paciente. |
 | D | RGHC | Identificador do paciente, utilizado para iniciar o preenchimento automático de data e horário. |
 | E | Horário QT | Horário agendado para a quimioterapia. |
 | F | Qtde PMs | Quantidade de prescrições médicas de quimioterapia. |
-| G | Consulta/coleta/encaixe? | Identifica o tipo de atendimento ou procedimento relacionado. |
+| G | Consulta/coleta/encaixe? | Tipo de atendimento feito no mesmo dia, mas antes da quimio ou encaixe (influencia no tempo de espera registrado na coluna L) |
 | H | Andar | Localização ou situação atual da prescrição. |
 | I | Ciente | Profissional de enfermagem para quem a pendência foi passada. |
 | J | Ciente (horário) | Horário em que a pendência foi comunicada ao profissional da enfermagem. |
 | K | Conclusão | Horário de conclusão da pendência. |
-| L | Espera | Tempo de espera calculado a partir do ingresso. |
+| L | Espera | Tempo de espera calculado a partir do ingresso (coluna B). |
 | M | Observação | Campo livre para informações complementares. |
 | N | Passada por | Profissional da recepção responsável por passar a pendência a baia. |
 
-### 4.2. Aba Histórico
+## 4.2. Aba Histórico
 
 A aba `Histórico` armazena os registros de dias anteriores.
 
@@ -140,7 +190,7 @@ O arquivamento é realizado manualmente, seguindo a rotina diária:
 3. Limpar os registros da aba `Pacientes`.
 4. Restaurar as fórmulas de cálculo do tempo de espera nas linhas liberadas.
 
-### 4.3. Fluxo operacional
+## 4.3. Fluxo operacional
 
 O funcionamento da ferramenta pode ser representado pelas seguintes etapas:
 
@@ -155,11 +205,17 @@ O funcionamento da ferramenta pode ser representado pelas seguintes etapas:
 9. Acompanhamento do tempo de espera.
 10. Transferência manual dos registros para a aba `Histórico` no início da rotina diária seguinte.
 
-## 5. Estrutura técnica e automações
+⬆️ [Voltar ao índice](#índice)
+
+---
+
+<a id="estrutura-técnica-e-automações"></a>
+
+# ⚙️ Estrutura técnica e automações
 
 O sistema combina recursos do Google Sheets e Google Apps Script para padronizar o preenchimento, automatizar determinados registros e facilitar o acompanhamento das pendências.
 
-### 5.1. Google Apps Script
+## 5.1. Google Apps Script
 
 A ferramenta utiliza a função `onEdit(e)`, executada quando uma edição é realizada na planilha.
 
@@ -174,7 +230,7 @@ As automações implementadas são:
 
 O preenchimento automático utiliza a data e o horário atuais do ambiente de execução, com formatação específica para cada campo.
 
-### 5.2. Fórmula de cálculo do tempo de espera
+## 5.2. Fórmula de cálculo do tempo de espera
 
 A coluna L (`Espera`) utiliza uma fórmula do Google Sheets para calcular o tempo decorrido desde o ingresso da pendência.
 
@@ -194,7 +250,7 @@ A fórmula funciona em três etapas:
 
 A fórmula foi validada para a rotina operacional da ferramenta. Como o funcionamento da quimioterapia ocorre entre 06h e 19h, não há situações operacionais em que uma pendência iniciada antes da meia-noite seja concluída no dia seguinte.
 
-### 5.3. Validação de dados
+## 5.3. Validação de dados
 
 Para padronizar o preenchimento e reduzir divergências nos registros, a aba `Pacientes` utiliza listas suspensas (*dropdowns*) nas colunas E, F, G, H, I e N.
 
@@ -209,7 +265,7 @@ Para padronizar o preenchimento e reduzir divergências nos registros, a aba `Pa
 
 As opções possuem identificação visual por cores, facilitando a seleção e a leitura das informações.
 
-### 5.4. Formatação condicional
+## 5.4. Formatação condicional
 
 A ferramenta utiliza regras de formatação condicional para destacar visualmente as pendências de acordo com a localização ou situação da prescrição.
 
@@ -241,7 +297,13 @@ Exemplo utilizado para identificar os andares de quimioterapia:
 
 Esse recurso facilita a identificação visual das pendências e permite que os funcionários reconheçam rapidamente a localização ou situação de cada prescrição.
 
-## 6. Tecnologias e recursos utilizados
+⬆️ [Voltar ao índice](#índice)
+
+---
+
+<a id="tecnologias-e-recursos-utilizados"></a>
+
+# 💻 Tecnologias e recursos utilizados
 
 | Tecnologia ou recurso | Aplicação |
 |---|---|
@@ -252,29 +314,35 @@ Esse recurso facilita a identificação visual das pendências e permite que os 
 | Formatação condicional | Identificação visual das situações operacionais. |
 | Mermaid | Representação gráfica da arquitetura e do fluxo operacional na documentação. |
 
-## 7. Limitações conhecidas
+⬆️ [Voltar ao índice](#índice)
+
+---
+
+<a id="limitações-conhecidas"></a>
+
+# ⚠️ Limitações conhecidas
 
 Apesar de facilitar o acompanhamento das pendências de prescrições médicas e a consulta de registros históricos, a ferramenta apresenta algumas limitações operacionais e estruturais.
 
-### 7.1. Dependência de processos manuais
+## 7.1. Dependência de processos manuais
 
 A ferramenta não possui integração automatizada com as planilhas auxiliares utilizadas no processo de localização das prescrições. Por isso, os funcionários precisam consultar essas planilhas separadamente e atualizar manualmente a localização ou a situação da prescrição na coluna `Andar`.
 
 Além disso, o arquivamento dos registros é realizado manualmente. No início da rotina diária, os dados da aba `Pacientes` são copiados para o final da aba `Histórico`. Em seguida, os registros do dia são removidos de `Pacientes`, e as fórmulas necessárias são restauradas.
 
-### 7.2. Conflitos durante a edição simultânea
+## 7.2. Conflitos durante a edição simultânea
 
 A ferramenta permite que vários funcionários editem a planilha simultaneamente. Embora esse uso compartilhado ocorra normalmente, existe a possibilidade de conflitos de edição ou sobrescrita de informações, especialmente quando diferentes usuários alteram os mesmos registros.
 
-### 7.3. Rastreabilidade limitada das alterações
+## 7.3. Rastreabilidade limitada das alterações
 
 Existe dificuldade para identificar quem realizou determinada alteração em um registro. A ferramenta não possui um mecanismo próprio de auditoria que associe cada modificação ao funcionário responsável, dificultando a identificação da origem de alterações específicas.
 
-### 7.4. Ausência de proteção contra alterações indevidas
+## 7.4. Ausência de proteção contra alterações indevidas
 
 A planilha não possui mecanismos de proteção específicos para impedir a exclusão acidental de informações ou a alteração indevida de fórmulas, cabeçalhos e estruturas. Dessa forma, usuários com permissão de edição podem modificar esses elementos, o que pode comprometer a integridade dos dados e o funcionamento da ferramenta.
 
-### 7.5. Resumo das limitações
+## 7.5. Resumo das limitações
 
 | Limitação | Impacto operacional |
 |---|---|
@@ -286,11 +354,17 @@ A planilha não possui mecanismos de proteção específicos para impedir a excl
 
 Essas limitações representam oportunidades de melhoria para futuras versões, especialmente em relação à integração entre as fontes de informação, à automatização de rotinas, ao controle de alterações e à proteção da integridade dos dados.
 
-## 8. Demonstração da ferramenta
+⬆️ [Voltar ao índice](#índice)
+
+---
+
+<a id="demonstração-da-ferramenta"></a>
+
+# 📸 Demonstração da ferramenta
 
 Esta seção apresenta capturas de tela do **Hospital Prescription Tracking System**, utilizando dados fictícios para demonstrar a interface e os principais recursos da ferramenta.
 
-### 8.1. Acompanhamento de pacientes
+## 8.1. Acompanhamento de pacientes
 
 A aba `Pacientes` é utilizada para o acompanhamento diário das pendências de prescrições médicas. Ela reúne informações de identificação, agendamento, localização, comunicação com a equipe de enfermagem, conclusão e tempo de espera.
 
@@ -304,7 +378,7 @@ Para facilitar a visualização de todas as colunas, a interface foi dividida em
 
 ![Aba Pacientes — colunas J a N](screenshots/Pacientes.02.png)
 
-### 8.2. Histórico de registros
+## 8.2. Histórico de registros
 
 A aba `Histórico` armazena os registros de dias anteriores, permitindo consultas retrospectivas e auxiliando em auditorias internas e na apuração de ocorrências relacionadas a atrasos nas prescrições.
 
@@ -320,7 +394,13 @@ Assim como na aba `Pacientes`, as capturas foram divididas em duas partes para p
 
 As capturas também permitem observar recursos utilizados na rotina de acompanhamento, como listas suspensas, formatação condicional e campos destinados ao registro dos horários e do tempo de espera.
 
-## 9. Estrutura do repositório
+⬆️ [Voltar ao índice](#índice)
+
+---
+
+<a id="estrutura-do-repositório"></a>
+
+# 📂 Estrutura do repositório
 
 A organização dos arquivos do projeto pode seguir a seguinte estrutura:
 
@@ -339,7 +419,13 @@ Sistema-de-acompanhamento-de-pendencias-de-prescricoes-de-quimioterapia/
     └── historico-02.png
 ```
 
-## 10. Privacidade e demonstração
+⬆️ [Voltar ao índice](#índice)
+
+---
+
+<a id="privacidade-e-demonstração"></a>
+
+# 🔐 Privacidade e demonstração
 
 Este repositório destina-se à apresentação técnica e à demonstração das funcionalidades do projeto.
 
@@ -347,7 +433,13 @@ As capturas de tela utilizadas na documentação contem exclusivamente dados fic
 
 Nenhum dado real de pacientes é utilizado na demonstração pública.
 
-## 11. Considerações finais
+⬆️ [Voltar ao índice](#índice)
+
+---
+
+<a id="considerações-finais"></a>
+
+# 📝 Considerações finais
 
 O desenvolvimento do **Sistema-de-acompanhamento-de-pendencias-de-prescricoes-de-quimioterapia** representa uma iniciativa de identificação de problemas operacionais e aplicação de tecnologia para melhorar processos de trabalho.
 
@@ -356,3 +448,5 @@ A experiência envolveu o levantamento de necessidades, a organização de infor
 A solução busca proporcionar maior organização das pendências, padronização dos registros, visibilidade sobre os tempos de espera e disponibilidade de informações históricas para consultas e auditorias.
 
 Mais do que centralizar informações em uma planilha, o projeto demonstra como recursos acessíveis de tecnologia podem ser aplicados para apoiar processos operacionais e contribuir para a organização do fluxo de trabalho.
+
+⬆️ [Voltar ao índice](#índice)
