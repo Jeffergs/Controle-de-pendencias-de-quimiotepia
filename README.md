@@ -1,12 +1,13 @@
  <div align="center">
 
-# Sistema de acompanhamento de pendências de prescrições de quimioterapia
+# Controle de Pendências de Quimioterapia
 
 ![Google Sheets](https://img.shields.io/badge/Google_Sheets-Planilhas-34A853?style=for-the-badge&logo=googlesheets&logoColor=white)
 ![Google Apps Script](https://img.shields.io/badge/Google_Apps_Script-Automatização-4285F4?style=for-the-badge&logo=googleappsscript&logoColor=white)
 ![Mermaid](https://img.shields.io/badge/Mermaid-Diagramas-FF3670?style=for-the-badge)
 
-<p>Sistema de acompanhamento e monitoramento de pendências de prescrições médicas de quimioterapia, desenvolvido utilizando Google Sheets e Google Apps Script.</p>
+<p>Ferramenta digital para registro, organização e acompanhamento de prescrições de quimioterapia pendentes. Desenvolvido utilizando Google Sheets e Google Apps Script.</p>
+
 
 </div>
 
@@ -34,7 +35,7 @@
 
 # 📝 Sobre o projeto
 
-O **Sistema de acompanhamento de pendências de prescrições de quimioterapia** é uma ferramenta desenvolvida para auxiliar no controle e no monitoramento de prescrições médicas de quimioterapia que apresentam pendências.
+O **Controle de Pendências de Quimioterapia** é uma ferramenta desenvolvida para auxiliar no controle e no monitoramento de prescrições médicas de quimioterapia que apresentam pendências.
 
 O projeto surgiu de uma iniciativa própria para melhorar a organização do fluxo operacional, facilitar a comunicação entre os profissionais envolvidos e proporcionar maior visibilidade sobre a localização e a situação das prescrições.
 
@@ -108,7 +109,7 @@ Para pacientes que não são D1, quando a prescrição apresenta o status `DAR B
 
 ## 3.2. Ferramenta principal
 
-Após as consultas às planilhas auxiliares, a localização e a situação das prescrições são registradas manualmente na ferramenta principal, denominada **Sistema de acompanhamento de pendências de prescrições de quimioterapia**.
+Após as consultas às planilhas auxiliares, a localização e a situação das prescrições são registradas manualmente na ferramenta principal, denominada **Controle de Pendências de Quimioterapia**.
 
 A ferramenta possui duas abas:
 
@@ -141,7 +142,7 @@ flowchart TD
     G4 --> H
     G5 --> H
 
-    H --> I["Sistema de Acompanhamento de Pendências de Prescrições de Quimioterapia"]
+    H --> I["Controle de Pendências de Quimioterapia"]
 ```
 
 As consultas às planilhas auxiliares são realizadas manualmente. Não existe integração automatizada entre essas fontes e a ferramenta principal.
