@@ -120,7 +120,7 @@ O diagrama apresenta a relação entre as planilhas auxiliares, o processo de co
 flowchart TD
     A["Identificação de uma pendência"] --> B{"Paciente é D1?"}
 
-    B -->|Sim| C["Consultar Protocolos de Movimentação"]
+    B -->|Sim| C["Consultar Protocolo de Movimentação"]
     C --> D{"Prescrição localizada?"}
     D -->|Sim| H["Registrar localização ou situação"]
     D -->|Não| E["Consultar Protocolo do Dia Seguinte"]
@@ -131,7 +131,7 @@ flowchart TD
     F -->|Não| H
     F -->|Sim| G["Consultar agenda geral do paciente"]
     G --> G1["Identificar a última data de realização da quimioterapia"]
-    G1 --> G2["Consultar Protocolos de Movimentação"]
+    G1 --> G2["Consultar Protocolo de Movimentação"]
     G2 --> G3{"Como a prescrição foi registrada?"}
     G3 -->|Retorno| G4["Verificar possíveis locais da prescrição relacionados ao atendimento anterior"]
     G3 -->|Ciclo finalizado| G5["Solicitar a recuperação da prescrição ao setor de arquivamento"]
