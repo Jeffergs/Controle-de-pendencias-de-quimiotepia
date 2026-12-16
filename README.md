@@ -225,10 +225,10 @@ As automações implementadas são:
 
 | Coluna alterada | Comportamento |
 |---|---|
-| D — RGHC | Ao preencher o identificador, registra automaticamente a data na coluna A, o horário de ingresso na coluna B e inicia a contagem do tempo de espera na coluna L. Ao apagar o identificador, limpa os valores das colunas A, B e K e zera a contagem na coluna L.|
-| I — Ciente | Ao informar o profissional comunicado, registra automaticamente o horário na coluna J, desde que ela esteja vazia. Ao apagar o nome do profissional, limpa o horário correspondente. |
-| H — Andar | Para os valores `11° - Recep`, `Suspenso`, `Não esperou` e `Remarcou`, registra automaticamente o horário de conclusão na coluna K, caso ela esteja vazia. Para os demais valores ou quando o campo é apagado, limpa o conteúdo da coluna K. |
-| G — Consulta/coleta/encaixe? | Quando selecionada a opção `1° Consulta. Depois qt`, registra automaticamente o horário na coluna K, caso ela esteja vazia. Para os demais valores ou quando o campo é apagado, limpa o conteúdo da coluna K, desde que a coluna H não contenha um dos valores que também registram o horário de conclusão. |
+| D - RGHC | Ao preencher o identificador, registra automaticamente a data na coluna A, o horário de ingresso na coluna B e inicia a contagem do tempo de espera na coluna L. Ao apagar o identificador, limpa os valores das colunas A, B e K e zera a contagem na coluna L.|
+| I - Ciente | Ao informar o profissional comunicado, registra automaticamente o horário na coluna J, desde que ela esteja vazia. Ao apagar o nome do profissional, limpa o horário correspondente. |
+| H - Andar | Para os valores `11° - Recep`, `Suspenso`, `Não esperou` e `Remarcou`, registra automaticamente o horário de conclusão na coluna K, caso ela esteja vazia. Para os demais valores ou quando o campo é apagado, limpa o conteúdo da coluna K. |
+| G - Consulta/coleta/encaixe? | Quando selecionada a opção `1° Consulta. Depois qt`, registra automaticamente o horário na coluna K, caso ela esteja vazia. Para os demais valores ou quando o campo é apagado, limpa o conteúdo da coluna K, desde que a coluna H não contenha um dos valores que também registram o horário de conclusão. |
 
 O preenchimento automático utiliza a data e o horário atuais do ambiente de execução, com formatação específica para cada campo.
 
