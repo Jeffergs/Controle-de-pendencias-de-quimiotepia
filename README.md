@@ -199,7 +199,7 @@ O funcionamento da ferramenta pode ser representado pelas seguintes etapas:
 3. Registro das informações na aba `Pacientes`.
 4. Preenchimento automático da data e do horário de ingresso, quando informado o RGHC.
 5. Atualização da localização ou situação da prescrição na coluna `Andar`.
-6. Comunicação da pendência ao profissional responsável.
+6. Comunicação da pendência ao profissional da enfermagem.
 7. Registro automático do horário da comunicação.
 8. Atualização da situação operacional e registro da conclusão, conforme as regras estabelecidas.
 9. Acompanhamento do tempo de espera.
@@ -223,10 +223,10 @@ As automações implementadas são:
 
 | Coluna alterada | Comportamento |
 |---|---|
-| D — RGHC | Ao preencher o identificador, registra automaticamente a data na coluna A e o horário de ingresso na coluna B, caso a data ainda não esteja preenchida. Ao apagar o identificador, limpa os valores das colunas A, B e K. |
+| D — RGHC | Ao preencher o identificador, registra automaticamente a data na coluna A, o horário de ingresso na coluna B e inicia a contagem do tempo de espera na coluna L. Ao apagar o identificador, limpa os valores das colunas A, B, K e zera a contagem na coluna L. |
 | I — Ciente | Ao informar o profissional comunicado, registra automaticamente o horário na coluna J, desde que esteja vazia. Ao apagar o profissional, limpa o horário correspondente. |
-| H — Andar | Para os valores `11° - Recep`, `Suspenso`, `Não esperou` e `Remarcou`, registra automaticamente o horário de conclusão na coluna K, caso esteja vazia. Para os demais valores, limpa a coluna K. |
-| G — Consulta/coleta/encaixe? | Quando selecionada a opção `1° Consulta. Depois qt`, registra automaticamente o horário na coluna K, caso esteja vazia. Para os demais valores, limpa a coluna K. |
+| H — Andar | Para os valores `11° - Recep`, `Suspenso`, `Não esperou` e `Remarcou`, registra automaticamente o horário de conclusão na coluna K, caso esteja vazia. Para os demais valores ou ausência de valor, limpa a coluna K. |
+| G — Consulta/coleta/encaixe? | Quando selecionada a opção `1° Consulta. Depois qt`, registra automaticamente o horário na coluna K, caso esteja vazia. Para os demais valores ou ausência de valor, limpa a coluna K caso a coluna H não esteja com os valores que registram o horário de conclusão. |
 
 O preenchimento automático utiliza a data e o horário atuais do ambiente de execução, com formatação específica para cada campo.
 
@@ -256,12 +256,12 @@ Para padronizar o preenchimento e reduzir divergências nos registros, a aba `Pa
 
 | Coluna | Campo | Opções disponíveis |
 |---|---|---|
-| E | Horário QT | Horários predefinidos em intervalos de 30 minutos, até 18h. |
+| E | Horário QT | Horários predefinidos em intervalos de 30 minutos, das 07hs até 18hs. |
 | F | Qtde PMs | Quantidades de 1 a 5 prescrições médicas. |
 | G | Consulta/coleta/encaixe? | Passou em consulta, Fez coleta, Não, Coleta e consulta, Encaixe e `1° Consulta. Depois qt`. |
 | H | Andar | Localizações e situações operacionais, como `1° Andar`, `3° Andar`, `4° Andar`, `5° Andar`, `11° - Enf`, `11° - Farm`, `11° - Recep`, `Suspenso`, `Não é D1`, `Montando`, `Gaveta`, `Osasco`, `Não esperou`, `Remarcou`, `Ret infusor` e `B.O.`. |
-| I | Ciente | Lista de profissionais responsáveis pelo recebimento da comunicação. |
-| N | Passada por | Lista de profissionais responsáveis por encaminhar a pendência. |
+| I | Ciente | Lista de profissionais da enfermagem responsáveis pelo recebimento da comunicação da pendência. |
+| N | Passada por | Lista de profissionais da recepção responsáveis por encaminhar a pendência a mim. |
 
 As opções possuem identificação visual por cores, facilitando a seleção e a leitura das informações.
 
@@ -312,7 +312,7 @@ Esse recurso facilita a identificação visual das pendências e permite que os 
 | Fórmulas do Google Sheets | Cálculo dinâmico do tempo de espera. |
 | Validação de dados | Padronização das informações por meio de listas suspensas. |
 | Formatação condicional | Identificação visual das situações operacionais. |
-| Mermaid | Representação gráfica da arquitetura e do fluxo operacional na documentação. |
+| Mermaid | Representação gráfica da arquitetura e do fluxo operacional nesta documentação. |
 
 ⬆️ [Voltar ao índice](#índice)
 
@@ -362,7 +362,7 @@ Essas limitações representam oportunidades de melhoria para futuras versões, 
 
 # 📸 Demonstração da ferramenta
 
-Esta seção apresenta capturas de tela do **Hospital Prescription Tracking System**, utilizando dados fictícios para demonstrar a interface e os principais recursos da ferramenta.
+Esta seção apresenta capturas de tela do **Sistema de acompanhamento de pendencias de prescrições de quimioterapia**, utilizando dados fictícios para demonstrar a interface e os principais recursos da ferramenta.
 
 ## 8.1. Acompanhamento de pacientes
 
@@ -402,7 +402,7 @@ As capturas também permitem observar recursos utilizados na rotina de acompanha
 
 # 📂 Estrutura do repositório
 
-A organização dos arquivos do projeto pode seguir a seguinte estrutura:
+A organização dos arquivos do projeto segue a seguinte estrutura:
 
 ```text
 Sistema-de-acompanhamento-de-pendencias-de-prescricoes-de-quimioterapia/
@@ -413,10 +413,10 @@ Sistema-de-acompanhamento-de-pendencias-de-prescricoes-de-quimioterapia/
 │   └── pacientes_qt.gs
 │
 └── screenshots/
-    ├── pacientes-01.png
-    ├── pacientes-02.png
-    ├── historico-01.png
-    └── historico-02.png
+    ├── Pacientes.01.png
+    ├── Pacientes.02.png
+    ├── Histórico.01.png
+    └── Histórico.02.png
 ```
 
 ⬆️ [Voltar ao índice](#índice)
