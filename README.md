@@ -3,8 +3,8 @@
 # Sistema de acompanhamento de pendências de prescrições de quimioterapia
 
 ![Google Sheets](https://img.shields.io/badge/Google_Sheets-Planilhas-34A853?style=for-the-badge&logo=googlesheets&logoColor=white)
-![Google Apps Script](https://img.shields.io/badge/Google_Apps_Script-Automation-4285F4?style=for-the-badge&logo=googleappsscript&logoColor=white)
-![Mermaid](https://img.shields.io/badge/Mermaid-Diagrams-FF3670?style=for-the-badge)
+![Google Apps Script](https://img.shields.io/badge/Google_Apps_Script-Automatização-4285F4?style=for-the-badge&logo=googleappsscript&logoColor=white)
+![Mermaid](https://img.shields.io/badge/Mermaid-Diagramas-FF3670?style=for-the-badge)
 
 <p>Sistema de acompanhamento e monitoramento de pendências de prescrições médicas de quimioterapia, desenvolvido utilizando Google Sheets e Google Apps Script.</p>
 
@@ -34,7 +34,7 @@
 
 # 📝 Sobre o projeto
 
-O **Sistema de acompanhamento de pendências de prescrições de quimioterapia** é uma ferramenta desenvolvida para auxiliar no acompanhamento de pendências relacionadas às prescrições médicas de quimioterapia.
+O **Sistema de acompanhamento de pendências de prescrições de quimioterapia** é uma ferramenta desenvolvida para auxiliar no controle e no monitoramento de prescrições médicas de quimioterapia que apresentam pendências.
 
 O projeto surgiu de uma iniciativa própria para melhorar a organização do fluxo operacional, facilitar a comunicação entre os profissionais envolvidos e proporcionar maior visibilidade sobre a localização e a situação das prescrições.
 
@@ -77,18 +77,19 @@ A solução é composta por uma ferramenta principal desenvolvida no Google Shee
 
 **Protocolo de Movimentação**
 
-A planilha de Protocolo de Movimentação é utilizada para acompanhar o percurso das prescrições entre os setores do hospital e identificar sua localização atual. Também permite consultar movimentações anteriores dos pacientes quando necessário.
+O Protocolo de Movimentação é utilizado para acompanhar o percurso das prescrições entre os setores do hospital e identificar sua localização atual. Também permite consultar movimentações anteriores dos pacientes, quando necessário.
 
-Esse protocolo apresenta informações como setor de origem, setor de destino, RGHC, data e horário do envio, enviado por, confirmação, data e horário do recebimento, recebido por etc.
+Esse protocolo apresenta informações como setor de origem, setor de destino, RGHC, data e horário do envio, responsável pelo envio, confirmação, data e horário do recebimento e responsável pelo recebimento, entre outras.
+
 
 **Protocolo do Dia Seguinte**
 
 O Protocolo do Dia Seguinte é utilizado como fonte complementar de consulta. Sua utilização depende da classificação do paciente:
 
-- **Pacientes D1:** Caso a prescrição não seja localizada na consulta ao Protocolo de movimentação, consulta-se o Protocolo do dia seguinte.
+- **Pacientes D1:** primeiro, consulta-se o Protocolo de Movimentação. Caso a prescrição não seja localizada, consulta-se o Protocolo do Dia Seguinte.
 - **Pacientes que não são D1:** a consulta é realizada diretamente no Protocolo do Dia Seguinte.
 
-Esse protocolo apresenta informações como RGHC, horário agendado, dia do ciclo, confirmação, situação da prescrição (status) e observação.
+Esse protocolo apresenta informações como RGHC, horário agendado, dia do ciclo, confirmação, situação da prescrição (status) e observações.
 
 Entre os status utilizados estão:
 
@@ -100,8 +101,8 @@ Entre os status utilizados estão:
 
 Para pacientes que não são D1, quando a prescrição apresenta o status `DAR BAIXA` no Protocolo do Dia Seguinte, consulta-se inicialmente a agenda geral do paciente para identificar a última data em que ele realizou quimioterapia. Em seguida, consulta-se o Protocolo de Movimentação para verificar se a prescrição foi registrada como retorno ou ciclo finalizado.
 
-- **Retorno:** a prescrição pode estar em diferentes locais relacionados ao atendimento anterior, como no box em que o paciente realizou a quimioterapia, com a enfermagem para alguma checagem ou na sala da supervisão, entre outros locais.
-- **Ciclo finalizado:** a prescrição foi encaminhada por engano ao setor de arquivamento, embora ainda seja necessária para dar continuidade ao ciclo de quimioterapia atual. Nessa situação, é necessário solicitar sua recuperação ao setor de arquivamento.
+- **Retorno:** a prescrição pode estar em diferentes locais relacionados ao atendimento anterior, como no box em que o paciente realizou a quimioterapia, com a equipe de enfermagem para alguma checagem ou na sala da supervisão, entre outros locais.
+- **Ciclo finalizado:** a prescrição pode ter sido encaminhada por engano ao setor de arquivamento, embora ainda seja necessária para dar continuidade ao ciclo de quimioterapia atual. Nessa situação, é necessário solicitar sua recuperação ao setor de arquivamento.
 
 ## 3.2. Ferramenta principal
 
@@ -168,14 +169,15 @@ Cada linha representa um registro de acompanhamento, contendo 14 colunas:
 | D | RGHC | Identificador do paciente, utilizado para iniciar o preenchimento automático de data e horário. |
 | E | Horário QT | Horário agendado para a quimioterapia. |
 | F | Qtde PMs | Quantidade de prescrições médicas de quimioterapia. |
-| G | Consulta/coleta/encaixe? | Tipo de atendimento feito no mesmo dia, mas antes da quimio ou encaixe (influencia no tempo de espera registrado na coluna L) |
+| G | Consulta/coleta/encaixe? | Tipo de atendimento ou procedimento realizado no mesmo dia, antes da quimioterapia, ou indicação de encaixe. Essa informação influencia o cálculo do tempo de espera registrado na coluna L. | 
 | H | Andar | Localização ou situação atual da prescrição. |
-| I | Ciente | Profissional de enfermagem para quem a pendência foi passada. |
+| I | Ciente | Lista de profissionais da enfermagem que recebem a comunicação sobre a pendência. |
 | J | Ciente (horário) | Horário em que a pendência foi comunicada ao profissional da enfermagem. |
 | K | Conclusão | Horário de conclusão da pendência. |
-| L | Espera | Tempo de espera calculado a partir do ingresso (coluna B). |
+| L | Espera | Tempo de espera calculado com base no horário de ingresso registrado na coluna B. | 
 | M | Observação | Campo livre para informações complementares. |
-| N | Passada por | Profissional da recepção responsável por passar a pendência a baia. |
+| N | Passada por | Lista de profissionais da recepção responsáveis por encaminhar a pendência a quem realiza o acompanhamento. |
+
 
 ## 4.2. Aba Histórico
 
@@ -217,16 +219,16 @@ O sistema combina recursos do Google Sheets e Google Apps Script para padronizar
 
 ## 5.1. Google Apps Script
 
-A ferramenta utiliza a função `onEdit(e)`, executada quando uma edição é realizada na planilha.
+A ferramenta utiliza a função `onEdit(e)`, acionada automaticamente quando uma edição é realizada na planilha.
 
 As automações implementadas são:
 
 | Coluna alterada | Comportamento |
 |---|---|
-| D — RGHC | Ao preencher o identificador, registra automaticamente a data na coluna A, o horário de ingresso na coluna B e inicia a contagem do tempo de espera na coluna L. Ao apagar o identificador, limpa os valores das colunas A, B, K e zera a contagem na coluna L. |
-| I — Ciente | Ao informar o profissional comunicado, registra automaticamente o horário na coluna J, desde que esteja vazia. Ao apagar o profissional, limpa o horário correspondente. |
-| H — Andar | Para os valores `11° - Recep`, `Suspenso`, `Não esperou` e `Remarcou`, registra automaticamente o horário de conclusão na coluna K, caso esteja vazia. Para os demais valores ou ausência de valor, limpa a coluna K. |
-| G — Consulta/coleta/encaixe? | Quando selecionada a opção `1° Consulta. Depois qt`, registra automaticamente o horário na coluna K, caso esteja vazia. Para os demais valores ou ausência de valor, limpa a coluna K caso a coluna H não esteja com os valores que registram o horário de conclusão. |
+| D — RGHC | Ao preencher o identificador, registra automaticamente a data na coluna A, o horário de ingresso na coluna B e inicia a contagem do tempo de espera na coluna L. Ao apagar o identificador, limpa os valores das colunas A, B e K e zera a contagem na coluna L.|
+| I — Ciente | Ao informar o profissional comunicado, registra automaticamente o horário na coluna J, desde que ela esteja vazia. Ao apagar o nome do profissional, limpa o horário correspondente. |
+| H — Andar | Para os valores `11° - Recep`, `Suspenso`, `Não esperou` e `Remarcou`, registra automaticamente o horário de conclusão na coluna K, caso ela esteja vazia. Para os demais valores ou quando o campo é apagado, limpa o conteúdo da coluna K. |
+| G — Consulta/coleta/encaixe? | Quando selecionada a opção `1° Consulta. Depois qt`, registra automaticamente o horário na coluna K, caso ela esteja vazia. Para os demais valores ou quando o campo é apagado, limpa o conteúdo da coluna K, desde que a coluna H não contenha um dos valores que também registram o horário de conclusão. |
 
 O preenchimento automático utiliza a data e o horário atuais do ambiente de execução, com formatação específica para cada campo.
 
@@ -256,12 +258,12 @@ Para padronizar o preenchimento e reduzir divergências nos registros, a aba `Pa
 
 | Coluna | Campo | Opções disponíveis |
 |---|---|---|
-| E | Horário QT | Horários predefinidos em intervalos de 30 minutos, das 07hs até 18hs. |
+| E | Horário QT | Horários predefinidos em intervalos de 30 minutos, das 7h às 18h.. |
 | F | Qtde PMs | Quantidades de 1 a 5 prescrições médicas. |
 | G | Consulta/coleta/encaixe? | Passou em consulta, Fez coleta, Não, Coleta e consulta, Encaixe e `1° Consulta. Depois qt`. |
 | H | Andar | Localizações e situações operacionais, como `1° Andar`, `3° Andar`, `4° Andar`, `5° Andar`, `11° - Enf`, `11° - Farm`, `11° - Recep`, `Suspenso`, `Não é D1`, `Montando`, `Gaveta`, `Osasco`, `Não esperou`, `Remarcou`, `Ret infusor` e `B.O.`. |
-| I | Ciente | Lista de profissionais da enfermagem responsáveis pelo recebimento da comunicação da pendência. |
-| N | Passada por | Lista de profissionais da recepção responsáveis por encaminhar a pendência a mim. |
+| I | Ciente |  Lista de profissionais da enfermagem que recebem a comunicação da pendência. |
+| N | Passada por | Lista de profissionais da recepção responsáveis por encaminhar a pendência a quem realiza o acompanhamento. |
 
 As opções possuem identificação visual por cores, facilitando a seleção e a leitura das informações.
 
@@ -429,7 +431,7 @@ Sistema-de-acompanhamento-de-pendencias-de-prescricoes-de-quimioterapia/
 
 Este repositório destina-se à apresentação técnica e à demonstração das funcionalidades do projeto.
 
-As capturas de tela utilizadas na documentação contem exclusivamente dados fictícios, incluindo identificadores, nomes, profissionais, datas, horários e observações.
+As capturas de tela utilizadas na documentação contêm exclusivamente dados fictícios, incluindo identificadores, nomes, profissionais, datas, horários e observações.
 
 Nenhum dado real de pacientes é utilizado na demonstração pública.
 
@@ -441,12 +443,12 @@ Nenhum dado real de pacientes é utilizado na demonstração pública.
 
 # 📝 Considerações finais
 
-O desenvolvimento do **Sistema-de-acompanhamento-de-pendencias-de-prescricoes-de-quimioterapia** representa uma iniciativa de identificação de problemas operacionais e aplicação de tecnologia para melhorar processos de trabalho.
+O desenvolvimento do **Sistema de acompanhamento de pendencias de prescrições de quimioterapia** representa uma iniciativa de identificação de problemas operacionais e aplicação de tecnologia para aprimorar processos de trabalho.
 
 A experiência envolveu o levantamento de necessidades, a organização de informações, a definição de regras de negócio e a implementação de automações utilizando ferramentas do ecossistema Google.
 
 A solução busca proporcionar maior organização das pendências, padronização dos registros, visibilidade sobre os tempos de espera e disponibilidade de informações históricas para consultas e auditorias.
 
-Mais do que centralizar informações em uma planilha, o projeto demonstra como recursos acessíveis de tecnologia podem ser aplicados para apoiar processos operacionais e contribuir para a organização do fluxo de trabalho.
+Mais do que centralizar informações em uma planilha, o projeto demonstra como recursos tecnológicos acessíveis podem ser aplicados para apoiar processos operacionais e contribuir para a organização do fluxo de trabalho.
 
 ⬆️ [Voltar ao índice](#índice)
