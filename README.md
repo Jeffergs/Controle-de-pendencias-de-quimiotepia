@@ -140,9 +140,6 @@ flowchart TD
     G5 --> H
 
     H --> I["Sistema de Acompanhamento de Pendências de Prescrições de Quimioterapia"]
-    I --> J["Pacientes"]
-    J --> K["Arquivamento manual"]
-    K --> L["Histórico"]
 ```
 
 As consultas às planilhas auxiliares são realizadas manualmente. Não existe integração automatizada entre essas fontes e a ferramenta principal.
