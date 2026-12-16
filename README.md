@@ -50,9 +50,11 @@ Além do acompanhamento diário, a ferramenta mantém um histórico de registros
 
 # 🚨 Problema identificado
 
+Anteriormente, o registro e o acompanhamento das pendências de prescrições de quimioterapia eram realizados manualmente, por meio de anotações em papel, sem um meio centralizado de consulta e sem acesso facilitado às informações por todos os profissionais da recepção e pela supervisão da recepção.
+
 O acompanhamento das prescrições envolve diferentes etapas, profissionais e setores hospitalares. Durante esse processo, é necessário consultar informações distribuídas em diferentes controles e acompanhar continuamente a localização e a situação das prescrições.
 
-A ausência de uma visão centralizada dessas informações dificulta:
+Nesse contexto, a ausência de registros centralizados e de fácil acesso dificultava:
 
 - Identificar a localização atual de uma prescrição.
 - Acompanhar o andamento das pendências.
@@ -61,7 +63,7 @@ A ausência de uma visão centralizada dessas informações dificulta:
 - Recuperar informações de atendimentos anteriores.
 - Consultar registros para apoiar auditorias internas e respostas à ouvidoria.
 
-Diante desse cenário, surgiu a necessidade de desenvolver uma ferramenta que centralizasse as informações operacionais e facilitasse o acompanhamento das pendências.
+Diante desse cenário, surgiu a necessidade de desenvolver uma ferramenta que substituísse os registros manuais por um controle digital centralizado, facilitando o acesso às informações, a comunicação entre os profissionais e o acompanhamento das pendências.
 
 ⬆️ [Voltar ao índice](#índice)
 
