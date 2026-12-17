@@ -35,7 +35,7 @@
 
 # 📝 Sobre o projeto
 
-O **Controle de Pendências de Quimioterapia** é uma ferramenta desenvolvida para auxiliar no controle e no monitoramento de prescrições médicas de quimioterapia que apresentam pendências.
+O **Controle de Pendências de Quimioterapia** é uma ferramenta desenvolvida para auxiliar no controle e no monitoramento de prescrições médicas de quimioterapia pendentes.
 
 O projeto surgiu de uma iniciativa própria para melhorar a organização do fluxo operacional, facilitar a comunicação entre os profissionais envolvidos e proporcionar maior visibilidade sobre a localização e a situação das prescrições.
 
