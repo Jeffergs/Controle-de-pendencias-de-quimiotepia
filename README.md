@@ -35,10 +35,6 @@
 
 # 📝 Sobre o projeto
 
-<a id="sobre-o-projeto"></a>
-
-# 📝 Sobre o projeto
-
 No contexto deste projeto, uma **prescrição de quimioterapia pendente** é aquela que ainda não está disponível quando o paciente chega ao hospital para realizar o tratamento, impedindo a abertura do atendimento. Nessa situação, é necessário identificar sua localização e acompanhar sua disponibilização.
 
 O **Controle de Pendências de Quimioterapia** é uma ferramenta desenvolvida para auxiliar no registro, na organização e no acompanhamento dessas pendências.
