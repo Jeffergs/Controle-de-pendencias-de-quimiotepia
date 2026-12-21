@@ -53,7 +53,7 @@ Além do acompanhamento diário, a ferramenta mantém um histórico de registros
 <a id="impacto"></a>
 # 🏆 Impacto e reconhecimento institucional
 
-O desenvolvimento dessa ferramenta representa uma das minhas contribuições para a melhoria dos processos da Quimioterapia Clínica. Em dezembro de 2026, a área esteve entre as reconhecidas pelo ICESP pelos resultados alcançados na Pesquisa de Satisfação dos Pacientes, com média anual do Net Promoter Score (NPS) entre 95 e 100. Fazer parte de uma equipe que alcançou esse reconhecimento torna essa iniciativa ainda mais significativa, pois tive a oportunidade de aplicar tecnologia para atender a uma necessidade real do setor e contribuir com o trabalho desenvolvido coletivamente.
+Em dezembro de 2026, a área da Quimioterapia esteve entre as reconhecidas pelo ICESP pelos resultados alcançados na Pesquisa de Satisfação dos Pacientes, com média anual do Net Promoter Score (NPS) entre 95 e 100. Fazer parte de uma equipe que alcançou esse reconhecimento torna o projeto ainda mais significativo, pois tive a oportunidade de aplicar tecnologia para atender a uma necessidade real do setor.
 
 ![Equipe da Quimioterapia Clínica do ICESP durante o reconhecimento institucional pelos resultados no NPS](screenshots/nps.png)
 
