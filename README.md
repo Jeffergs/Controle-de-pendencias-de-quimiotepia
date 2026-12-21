@@ -18,16 +18,17 @@
 # 📑 Índice
 
 1. [📝 Sobre o projeto](#sobre-o-projeto)
-2. [🚨 Problema identificado](#problema-identificado)
-3. [🏗️ Arquitetura da solução](#arquitetura-da-solução)
-4. [📋 Estrutura e funcionamento da ferramenta](#estrutura-e-funcionamento-da-ferramenta)
-5. [⚙️ Estrutura técnica e automações](#estrutura-técnica-e-automações)
-6. [💻 Tecnologias e recursos utilizados](#tecnologias-e-recursos-utilizados)
-7. [⚠️ Limitações conhecidas](#limitações-conhecidas)
-8. [📸 Demonstração da ferramenta](#demonstração-da-ferramenta)
-9. [📂 Estrutura do repositório](#estrutura-do-repositório)
-10. [🔐 Privacidade e demonstração](#privacidade-e-demonstração)
-11. [📝 Considerações finais](#considerações-finais)
+2. [🏆 Impacto e reconhecimento institucional](#impacto)
+3. [🚨 Problema identificado](#problema-identificado)
+4. [🏗️ Arquitetura da solução](#arquitetura-da-solução)
+5. [📋 Estrutura e funcionamento da ferramenta](#estrutura-e-funcionamento-da-ferramenta)
+6. [⚙️ Estrutura técnica e automações](#estrutura-técnica-e-automações)
+7. [💻 Tecnologias e recursos utilizados](#tecnologias-e-recursos-utilizados)
+8. [⚠️ Limitações conhecidas](#limitações-conhecidas)
+9. [📸 Demonstração da ferramenta](#demonstração-da-ferramenta)
+10. [📂 Estrutura do repositório](#estrutura-do-repositório)
+11. [🔐 Privacidade e demonstração](#privacidade-e-demonstração)
+12. [📝 Considerações finais](#considerações-finais)
 
 ---
 
@@ -44,6 +45,21 @@ O projeto surgiu de uma iniciativa própria para melhorar a organização do flu
 A solução utiliza o Google Sheets como interface de gerenciamento e armazenamento dos registros, enquanto o Google Apps Script automatiza o preenchimento de datas e horários associados a determinados eventos.
 
 Além do acompanhamento diário, a ferramenta mantém um histórico de registros que permite consultar ocorrências anteriores, apoiar auditorias internas e fornecer informações para análises relacionadas às manifestações encaminhadas à ouvidoria.
+
+⬆️ [Voltar ao índice](#índice)
+
+---
+
+<a id="impacto"></a>
+# 🏆 Impacto e reconhecimento institucional
+
+O desenvolvimento dessa ferramenta representa uma das minhas contribuições para a melhoria dos processos da Quimioterapia Clínica. Em dezembro de 2026, a área esteve entre as reconhecidas pelo ICESP pelos resultados alcançados na Pesquisa de Satisfação dos Pacientes, com média anual do Net Promoter Score (NPS) entre 95 e 100. Fazer parte de uma equipe que alcançou esse reconhecimento torna essa iniciativa ainda mais significativa, pois tive a oportunidade de aplicar tecnologia para atender a uma necessidade real do setor e contribuir com o trabalho desenvolvido coletivamente.
+
+![Equipe da Quimioterapia Clínica do ICESP durante o reconhecimento institucional pelos resultados no NPS](screenshots/nps.png)
+
+*Equipe da Quimioterapia Clínica do ICESP durante a ocasião de entrega dos certificados.*
+
+*Fonte: Matéria institucional — Áreas do Icesp recebem certificados por resultados no NPS.*
 
 ⬆️ [Voltar ao índice](#índice)
 
