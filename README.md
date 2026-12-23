@@ -243,6 +243,7 @@ As automações implementadas são:
 
 | Coluna alterada | Comportamento |
 |---|---|
+| B - Ingresso | Valida os valores inseridos manualmente, permitindo somente horários válidos. Quando uma entrada inválida é identificada, como um texto ou valor que não representa um horário, o conteúdo da célula é apagado e uma notificação é exibida ao usuário. |
 | D - RGHC | Ao preencher o identificador, registra automaticamente a data na coluna A, o horário de ingresso na coluna B e inicia a contagem do tempo de espera na coluna L. Ao apagar o identificador, limpa os valores das colunas A, B e K e zera a contagem na coluna L.|
 | I - Ciente | Ao informar o profissional comunicado, registra automaticamente o horário na coluna J, desde que ela esteja vazia. Ao apagar o nome do profissional, limpa o horário correspondente. |
 | H - Andar | Para os valores `11° - Recep`, `Suspenso`, `Não esperou` e `Remarcou`, registra automaticamente o horário de conclusão na coluna K, caso ela esteja vazia. Para os demais valores ou quando o campo é apagado, limpa o conteúdo da coluna K. |

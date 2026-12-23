@@ -9,6 +9,52 @@ function onEdit(e) {
   const agora = new Date();
   const valor = (e.value || "").trim();
 
+  // Coluna B - Validar horário
+  const primeiraColuna = e.range.getColumn();
+  const ultimaColuna = e.range.getLastColumn();
+
+  if (primeiraColuna <= 2 && ultimaColuna >= 2) {
+
+    const primeiraLinha = Math.max(row, 2);
+    const ultimaLinha = e.range.getLastRow();
+    let entradaInvalida = false;
+
+    for (let i = primeiraLinha; i <= ultimaLinha; i++) {
+
+      const celula = sheet.getRange(i, 2);
+      const horario = celula.getValue();
+
+      if (horario === "") continue;
+
+      const horarioValido =
+        (typeof horario === "number" &&
+         horario >= 0 &&
+         horario < 1) ||
+
+        (horario instanceof Date &&
+         Utilities.formatDate(
+           horario,
+           ss.getSpreadsheetTimeZone(),
+           "yyyy-MM-dd"
+         ) === "1899-12-30");
+
+      if (!horarioValido) {
+        celula.clearContent();
+        entradaInvalida = true;
+      }
+
+    }
+
+    if (entradaInvalida) {
+      ss.toast(
+        "Informe somente um horário válido no formato HH:MM:SS.",
+        "Entrada inválida",
+        5
+      );
+    }
+
+  }
+
   // Coluna D
   if (col == 4) {
 
